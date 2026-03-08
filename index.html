@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VistaCommerce · E‑commerce by Imperial IT</title>
+  <!-- Tailwind via CDN + subtle custom smoothness & fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 (free) for icons & polish -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* gentle custom overrides — exactly as the reference site feels */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* card/image hover effect (subtle lift) */
+    .hover-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 25px 30px -12px rgba(0,0,0,0.1);
+    }
+    /* tech / category tags similar to imperial's pill style */
+    .pill-tag {
+      background: linear-gradient(145deg, #f6f8fa, #eef2f6);
+      border: 1px solid #e2e8f0;
+    }
+    /* for the full‑width “mission” band */
+    .mission-gradient {
+      background: linear-gradient(135deg, #0b2b40 0%, #1a4b6d 100%);
+    }
+    /* testimonial card styling */
+    .testimonial-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 5px 20px -8px rgba(0,0,0,0.06);
+      transition: all 0.15s ease;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 15px 30px -12px rgba(0,40,70,0.15);
+    }
+    /* subtle border on focus */
+    a:focus-visible {
+      outline: 2px solid #1e6f9f;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-800 font-sans antialiased">
+
+  <!-- header – inspired by imperial's clean nav (simple, with contact) -->
+  <header class="border-b border-neutral-200/70 bg-white/90 backdrop-blur-sm sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center">
+      <!-- left: logo & category name -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-sky-700 to-indigo-800 rounded-2xl flex items-center justify-center text-white shadow-md">
+          <i class="fa-solid fa-cart-shopping text-lg"></i>
+        </div>
+        <div>
+          <span class="font-semibold text-xl tracking-tight text-sky-900">VistaCommerce</span>
+          <p class="text-xs text-neutral-500 -mt-0.5">by Imperial IT · e‑commerce category</p>
+        </div>
+      </div>
+      <!-- right: navigation + contact trigger (like imperial's clean header) -->
+      <div class="flex gap-6 items-center">
+        <nav class="hidden md:flex gap-7 text-sm font-medium text-neutral-600">
+          <a href="#" class="hover:text-sky-800 transition">work</a>
+          <a href="#" class="hover:text-sky-800 transition">services</a>
+          <a href="#" class="hover:text-sky-800 transition">approach</a>
+        </nav>
+        <a href="#" class="bg-sky-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-sky-900 transition shadow-sm flex items-center gap-2"><i class="fa-regular fa-comment"></i> let's talk</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- main content – structured like imperial: bold intro, portfolio, about, testimonials, faq/cta -->
+  <main>
+
+    <!-- HERO / INTRO (similar bold statement) -->
+    <section class="max-w-7xl mx-auto px-6 pt-16 pb-10 md:pt-20 md:pb-14">
+      <div class="max-w-4xl">
+        <span class="text-sm font-semibold text-sky-700 uppercase tracking-wider bg-sky-50 px-4 py-2 rounded-full inline-flex items-center gap-2 border border-sky-100"><i class="fa-solid fa-bolt"></i> e‑commerce specialists</span>
+        <h1 class="text-5xl md:text-6xl font-light leading-tight mt-7 text-neutral-900">We design, build, and <span class="font-semibold border-b-4 border-sky-300 pb-2">scale online stores</span> that sell.</h1>
+        <p class="text-lg md:text-xl text-neutral-600 max-w-2xl mt-6 leading-relaxed">From Shopify and WooCommerce to fully custom platforms — we create digital retail experiences that convert, engage, and grow with your business.</p>
+        <!-- stats / mini badges (like imperial's "all in one place") -->
+        <div class="flex flex-wrap gap-5 mt-10">
+          <div class="flex items-center gap-2 text-sm bg-white px-5 py-3 rounded-full shadow-sm border"><i class="fa-brands fa-shopify text-[#96bf48] text-lg"></i> <span class="font-medium">Shopify Plus</span></div>
+          <div class="flex items-center gap-2 text-sm bg-white px-5 py-3 rounded-full shadow-sm border"><i class="fa-brands fa-woo text-[#96588a] text-lg"></i> <span class="font-medium">WooCommerce</span></div>
+          <div class="flex items-center gap-2 text-sm bg-white px-5 py-3 rounded-full shadow-sm border"><i class="fa-regular fa-credit-card text-lg"></i> <span class="font-medium">Payment & ERP</span></div>
+          <div class="flex items-center gap-2 text-sm bg-white px-5 py-3 rounded-full shadow-sm border"><i class="fa-regular fa-chart-line text-lg"></i> <span class="font-medium">CRO + analytics</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR PORTFOLIO section – case‑study grid, exactly like imperial's 6-card showcase with images -->
+    <section class="max-w-7xl mx-auto px-6 py-14 md:py-20">
+      <div class="flex flex-wrap justify-between items-end mb-12">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-light flex items-center gap-3"><i class="fa-regular fa-rectangle-ad text-sky-700"></i> our e‑commerce portfolio</h2>
+          <p class="text-neutral-500 max-w-xl mt-3">Every project is an opportunity to create something meaningful. We collaborate with brands to design and build online stores that solve real problems and deliver long-term value.</p>
+        </div>
+        <a href="#" class="hidden md:flex items-center gap-2 text-sky-800 font-medium hover:underline">view all projects <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- card grid – 6 items (like imperial's 6 case studies) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- 1 – dyserth pharmacy equivalent (health / pharmacy e‑commerce) -->
+        <div class="bg-white rounded-3xl border border-neutral-200 overflow-hidden hover-lift">
+          <img src="https://images.unsplash.com/photo-1631549916760-404c6e44e84a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="modern pharmacy online store" class="w-full h-52 object-cover" loading="lazy">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">shopify · healthcare</span>
+            <h3 class="text-xl font-semibold mt-2 mb-2">Wellness Pharmacy</h3>
+            <p class="text-neutral-600 text-sm leading-relaxed">Clean Shopify store with appointment booking, prescription refills, and OTC product sales. Simplified the customer journey for a community pharmacy.</p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">Shopify Plus</span>
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">booking integration</span>
+            </div>
+          </div>
+        </div>
+        <!-- 2 – cp franco (finance / branding + e‑commerce) -->
+        <div class="bg-white rounded-3xl border border-neutral-200 overflow-hidden hover-lift">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="finance brand e-commerce" class="w-full h-52 object-cover" loading="lazy">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">woocommerce · branding</span>
+            <h3 class="text-xl font-semibold mt-2 mb-2">Franco Finance</h3>
+            <p class="text-neutral-600 text-sm leading-relaxed">Bespoke WooCommerce store + brand identity for a financial firm selling guides, tools, and consultation packages. Focus on trust & clarity.</p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">custom theme</span>
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">logo design</span>
+            </div>
+          </div>
+        </div>
+        <!-- 3 – rondeva (holiday / booking + e‑commerce) -->
+        <div class="bg-white rounded-3xl border border-neutral-200 overflow-hidden hover-lift">
+          <img src="https://images.unsplash.com/photo-1587061946380-8c9701e4c4ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="luxury holiday rental ecommerce" class="w-full h-52 object-cover" loading="lazy">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">custom + booking</span>
+            <h3 class="text-xl font-semibold mt-2 mb-2">Riverside Retreats</h3>
+            <p class="text-neutral-600 text-sm leading-relaxed">Direct‑booking platform for a collection of luxury holiday homes. Integrated payment, availability calendar, and guest management.</p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">custom Laravel</span>
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">stripe connect</span>
+            </div>
+          </div>
+        </div>
+        <!-- 4 – optimal health (wellness / subscription) -->
+        <div class="bg-white rounded-3xl border border-neutral-200 overflow-hidden hover-lift">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="workplace wellness subscriptions" class="w-full h-52 object-cover" loading="lazy">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">subscription e‑commerce</span>
+            <h3 class="text-xl font-semibold mt-2 mb-2">Optimal Employee</h3>
+            <p class="text-neutral-600 text-sm leading-relaxed">Corporate wellness platform with recurring subscription boxes, class passes, and a members‑only area for exercise programmes.</p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">memberstack</span>
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">recharge</span>
+            </div>
+          </div>
+        </div>
+        <!-- 5 – feel good supplements (vibrant shopify) – directly inspired -->
+        <div class="bg-white rounded-3xl border border-neutral-200 overflow-hidden hover-lift">
+          <img src="https://images.unsplash.com/photo-1617372286935-08171d0aaee7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="colorful supplement store" class="w-full h-52 object-cover" loading="lazy">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">shopify · branding</span>
+            <h3 class="text-xl font-semibold mt-2 mb-2">Vitality Supplements</h3>
+            <p class="text-neutral-600 text-sm leading-relaxed">Vibrant Shopify store with product customiser, subscription savings, and blog. Complete brand identity from logo to packaging.</p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">shopify flow</span>
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">subscriptions</span>
+            </div>
+          </div>
+        </div>
+        <!-- 6 – second pharmacy / multi‑vendor (extra flavour) -->
+        <div class="bg-white rounded-3xl border border-neutral-200 overflow-hidden hover-lift">
+          <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="multi vendor pharmacy marketplace" class="w-full h-52 object-cover" loading="lazy">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">marketplace · multivendor</span>
+            <h3 class="text-xl font-semibold mt-2 mb-2">MediMarket</h3>
+            <p class="text-neutral-600 text-sm leading-relaxed">Multi‑vendor marketplace connecting local pharmacies with patients. Integrated inventory sync, prescription uploads, and delivery tracking.</p>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">Django + React</span>
+              <span class="pill-tag px-3 py-1.5 rounded-full text-xs font-medium">marketplace</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- mobile view all link -->
+      <div class="flex md:hidden justify-center mt-10">
+        <a href="#" class="inline-flex items-center gap-2 text-sky-800 font-medium border border-sky-200 px-6 py-3 rounded-full">view all projects <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- WHY PARTNER / about section (mirrors imperial's "Why Partner With Us" + mission) -->
+    <section class="bg-neutral-100/60 py-16 md:py-24 border-y border-neutral-200">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-sky-700 font-semibold text-sm uppercase tracking-wider">why partner with vista</span>
+          <h2 class="text-3xl md:text-4xl font-light mt-4 mb-6">We’re more than an e‑commerce agency — we’re your growth partner.</h2>
+          <p class="text-neutral-600 text-lg">Our approach combines conversion‑centric design, robust backend architecture, and post‑launch marketing to build stores that stand the test of time.</p>
+        </div>
+
+        <!-- 4 pillars / process icons (like imperial's collaborative/expertise grid) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+          <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl text-center border">
+            <div class="w-14 h-14 bg-sky-100 text-sky-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fa-regular fa-handshake"></i></div>
+            <h3 class="font-semibold">Collaborative Process</h3>
+            <p class="text-sm text-neutral-500 mt-2">We work closely with you to understand products, customers, and goals.</p>
+          </div>
+          <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl text-center border">
+            <div class="w-14 h-14 bg-sky-100 text-sky-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fa-regular fa-compass"></i></div>
+            <h3 class="font-semibold">End‑to‑End Expertise</h3>
+            <p class="text-sm text-neutral-500 mt-2">From UX and payments to SEO and email marketing — all in one place.</p>
+          </div>
+          <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl text-center border">
+            <div class="w-14 h-14 bg-sky-100 text-sky-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fa-regular fa-chart-bar"></i></div>
+            <h3 class="font-semibold">Scalable Solutions</h3>
+            <p class="text-sm text-neutral-500 mt-2">Stores built to handle traffic spikes, new markets, and product lines.</p>
+          </div>
+          <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl text-center border">
+            <div class="w-14 h-14 bg-sky-100 text-sky-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fa-regular fa-message"></i></div>
+            <h3 class="font-semibold">Dedicated Support</h3>
+            <p class="text-sm text-neutral-500 mt-2">We’re with you after launch — clear, ongoing guidance and optimisation.</p>
+          </div>
+        </div>
+
+        <!-- mission statement (straight from imperial vibe) -->
+        <div class="mission-gradient text-white p-10 md:p-14 rounded-3xl mt-20 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-8">
+          <div>
+            <i class="fa-regular fa-gem text-4xl opacity-80"></i>
+            <h3 class="text-3xl font-light mt-3 max-w-xl">Our mission: build e‑commerce experiences that make an impact.</h3>
+          </div>
+          <p class="text-white/80 max-w-xl text-lg">We blend technical expertise with creative thinking to deliver online stores that empower businesses of all sizes — from launch to scale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS (exactly like imperial's 3 cards) -->
+    <section class="max-w-7xl mx-auto px-6 py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-sky-700 font-semibold text-sm uppercase tracking-wider">client love</span>
+        <h2 class="text-3xl md:text-4xl font-light mt-3 mb-14">What our e‑commerce partners say</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- testimonial 1 (lee) -->
+        <div class="testimonial-card p-8 border border-neutral-100">
+          <i class="fa-solid fa-quote-left text-sky-200 text-3xl mb-4"></i>
+          <p class="text-neutral-700 leading-relaxed">Was the best experience ever! They listened to everything I needed even when I changed my mind! The end result is more than I could have thought of — my Shopify store is perfect.</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-sky-100 flex items-center justify-center text-sky-800 font-semibold">L</div>
+            <div><strong>Lee</strong> <span class="text-sm text-neutral-500 block">Wellness Pharmacy</span></div>
+          </div>
+        </div>
+        <!-- testimonial 2 (robert) -->
+        <div class="testimonial-card p-8 border border-neutral-100">
+          <i class="fa-solid fa-quote-left text-sky-200 text-3xl mb-4"></i>
+          <p class="text-neutral-700 leading-relaxed">Very quick, professional and responsive to discuss project. They understood our complex inventory needs immediately. We’ll see how it goes — but the start has been flawless.</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-sky-100 flex items-center justify-center text-sky-800 font-semibold">RH</div>
+            <div><strong>Robert Hogarth</strong> <span class="text-sm text-neutral-500 block">Franco Finance</span></div>
+          </div>
+        </div>
+        <!-- testimonial 3 (chris) -->
+        <div class="testimonial-card p-8 border border-neutral-100">
+          <i class="fa-solid fa-quote-left text-sky-200 text-3xl mb-4"></i>
+          <p class="text-neutral-700 leading-relaxed">I own a holiday let business and needed a direct‑booking e‑commerce site. Chai was amazing in planning the layout. The quality is excellent — I would recommend this company.</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-sky-100 flex items-center justify-center text-sky-800 font-semibold">CW</div>
+            <div><strong>Chris Williams</strong> <span class="text-sm text-neutral-500 block">Riverside Retreats</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS / BLOG (two cards as in imperial) -->
+    <section class="max-w-7xl mx-auto px-6 pb-16">
+      <div class="flex justify-between items-end mb-10">
+        <h2 class="text-3xl font-light flex items-center gap-2"><i class="fa-regular fa-newspaper text-sky-700"></i> insights & ideas</h2>
+        <a href="#" class="text-sky-800 text-sm font-medium hidden sm:block">all articles →</a>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- AI in e‑commerce card -->
+        <div class="bg-white border rounded-3xl p-6 hover-lift">
+          <div class="flex gap-4 items-start">
+            <div class="w-16 h-16 bg-sky-50 rounded-2xl flex items-center justify-center text-3xl text-sky-700 shrink-0"><i class="fa-regular fa-robot"></i></div>
+            <div>
+              <span class="text-xs text-sky-600 font-semibold">AI · e‑commerce</span>
+              <h3 class="text-xl font-semibold mt-1">Leveraging AI in your online store</h3>
+              <p class="text-neutral-600 text-sm mt-2">How tools like Shopify Magic and personalised recommendations are transforming retail.</p>
+              <a href="#" class="inline-flex items-center gap-1 text-sky-700 text-sm font-medium mt-3">read more <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- R Shiny / data viz (mirrors imperial's second blog) -->
+        <div class="bg-white border rounded-3xl p-6 hover-lift">
+          <div class="flex gap-4 items-start">
+            <div class="w-16 h-16 bg-sky-50 rounded-2xl flex items-center justify-center text-3xl text-sky-700 shrink-0"><i class="fa-regular fa-chart-scatter"></i></div>
+            <div>
+              <span class="text-xs text-sky-600 font-semibold">data · dashboard</span>
+              <h3 class="text-xl font-semibold mt-1">Our journey with R Shiny for e‑commerce analytics</h3>
+              <p class="text-neutral-600 text-sm mt-2">Building interactive dashboards to help merchants visualise sales, inventory, and customer behaviour.</p>
+              <a href="#" class="inline-flex items-center gap-1 text-sky-700 text-sm font-medium mt-3">read more <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + FINAL CTA (exactly like imperial's section) -->
+    <section class="bg-neutral-100/40 border-y border-neutral-200 py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+          <!-- left: FAQ -->
+          <div>
+            <h3 class="text-2xl font-light mb-2 flex items-center gap-2"><i class="fa-regular fa-circle-question text-sky-700"></i> frequently asked questions</h3>
+            <p class="text-neutral-500 mb-8">Answers about our e‑commerce services.</p>
+            <div class="space-y-5">
+              <div class="border-b border-neutral-200 pb-4">
+                <details class="group">
+                  <summary class="flex justify-between items-center cursor-pointer list-none font-medium"><span>What e‑commerce platforms do you work with?</span> <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i></summary>
+                  <p class="mt-3 text-neutral-600 text-sm">We specialise in Shopify (including Plus), WooCommerce, and custom headless solutions (Vue / React + Django or Laravel). We’ll recommend the best fit for your scale and goals.</p>
+                </details>
+              </div>
+              <div class="border-b border-neutral-200 pb-4">
+                <details class="group">
+                  <summary class="flex justify-between items-center cursor-pointer list-none font-medium"><span>Do you work with small / startup brands?</span> <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i></summary>
+                  <p class="mt-3 text-neutral-600 text-sm">Absolutely. We partner with startups, small businesses, and established enterprises. Our solutions are flexible and built to scale as you grow.</p>
+                </details>
+              </div>
+              <div class="border-b border-neutral-200 pb-4">
+                <details class="group">
+                  <summary class="flex justify-between items-center cursor-pointer list-none font-medium"><span>How do we start a project?</span> <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i></summary>
+                  <p class="mt-3 text-neutral-600 text-sm">Simply reach out through our contact form or request a free consultation. We’ll discuss your products, goals, and provide a clear proposal before we begin.</p>
+                </details>
+              </div>
+              <div class="border-b border-neutral-200 pb-4">
+                <details class="group">
+                  <summary class="flex justify-between items-center cursor-pointer list-none font-medium"><span>Where is your team based?</span> <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i></summary>
+                  <p class="mt-3 text-neutral-600 text-sm">We’re based in Chester, but we work with clients across the UK and internationally. Our process is designed for smooth remote collaboration.</p>
+                </details>
+              </div>
+              <div class="border-b border-neutral-200 pb-4">
+                <details class="group">
+                  <summary class="flex justify-between items-center cursor-pointer list-none font-medium"><span>What makes your e‑commerce different?</span> <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i></summary>
+                  <p class="mt-3 text-neutral-600 text-sm">We combine beautiful design, robust backend, and built‑in marketing tools under one roof. We don’t just build stores — we help you get sales and scale.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+          <!-- right: final callout / CTA (exact "ready to start") -->
+          <div class="bg-white p-8 md:p-10 rounded-3xl shadow-md border">
+            <span class="text-sky-700 font-semibold text-sm">ready to start?</span>
+            <h4 class="text-3xl font-light mt-2 mb-4">Let’s build your e‑commerce success.</h4>
+            <p class="text-neutral-600 mb-6">Whether you need a new Shopify store, a custom marketplace, or help scaling an existing platform — we’re ready to help.</p>
+            <a href="#" class="bg-sky-800 text-white px-7 py-4 rounded-full font-semibold hover:bg-sky-900 transition inline-flex items-center gap-3 shadow-sm"><i class="fa-regular fa-hand-peace"></i> get free consultation</a>
+            <div class="mt-7 text-sm text-neutral-400 flex items-center gap-4"><i class="fa-regular fa-clock"></i> response within 24h</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer – minimal, with location and contact (inspired by imperial's footer) -->
+  <footer class="bg-white border-t border-neutral-200 py-12">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-neutral-500 text-sm">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-bag-shopping text-sky-700"></i>
+        <span>© 2025 VistaCommerce — e‑commerce division of Imperial IT. Chester / global</span>
+      </div>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-sky-800 transition"><i class="fa-regular fa-envelope"></i> ecom@imperialit.co.uk</a>
+        <span class="hidden sm:inline text-neutral-300">|</span>
+        <a href="#" class="hover:text-sky-800 transition"><i class="fa-brands fa-linkedin-in"></i> /imperial-it</a>
+      </div>
+    </div>
+    <!-- tiny note: built for portfolio category demo -->
+    <p class="text-center text-xs text-neutral-400 mt-6">* concept for portfolio — e‑commerce category, inspired by imperialit.co.uk</p>
+  </footer>
+
+  <!-- subtle floating badge (as in previous but adjusted) -->
+  <div class="fixed bottom-4 left-4 opacity-60 hover:opacity-100 transition bg-white/90 backdrop-blur-sm rounded-full py-1.5 pl-3 pr-4 text-xs shadow-md flex items-center gap-2 text-neutral-600 border">
+    <i class="fa-brands fa-shopify text-[#96bf48]"></i>
+    <span>e‑commerce • imperial approach</span>
+  </div>
+</body>
+</html>
